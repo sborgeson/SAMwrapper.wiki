@@ -27,9 +27,12 @@ It runs `['belpe', 'pvsamv1', 'utilityrate5', 'cashloan']` in order.
 If you'd like to avoid compiling your inputs by hand, you can take a working setup from the GUI and export it as lk.
 
 From the docs of the LKInterpreter:
+
 `You can press Shift F5 within the SAM GUI to generate an LK script file that sets the values of the input variables for each SSC module your SAM cases uses to the SAM input values. This class can interpret those files.
 Note: this class only looks for var setting commands and module invocations and doesn't do anything else that LK does.`
 
 The trick is that the lk script will actually be part of a directory of files that include data that needs to be loaded. If I remember correctly, lines like:
+
 `var( 'load', real_array(read_text_file('test/lk/load.csv')));`
+
 will have absolute paths to the directory they are in, and you will need to edit them by hand if you want them to be relative/portable. The python code is just barely smart enough to load these read_text_file type commands. That is a big part of why it is considered experimental but the case of running exported scripts works.
